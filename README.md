@@ -26,14 +26,14 @@ Use your own pace: commit as you work. Your commit history is part of what we re
 
 | Tool | Used for |
 |---|---|
-| **Kiro** (AWS agentic IDE), model selection "Auto", including its sub-agents | Specification (requirements, design, task list), backend and frontend code, tests, translation of the spec, review of its own output |
+| **Kiro** (AWS agentic IDE, model selection "Auto", including sub-agents) | Drafting specification documents (requirements, design, task list), generating backend (.NET 9) and frontend (Angular) code, generating unit/integration tests, translating the specification, and assisting with output verification |
 
 How it was used:
 
-- **Specification first.** The requirements were drafted with Kiro from `prueba/ENUNCIADO.md`, then reviewed by me point by point. The review is recorded in [`prueba/especificacion/00-review-decisions.md`](prueba/especificacion/00-review-decisions.md): seven comments, each with my comment, the check against the brief, and the decision. The spec was committed before any code (commit `Add specification before implementation`).
-- **Code from the spec.** Each implementation step was asked for against a spec id; every test carries the criterion id it proves (see [`prueba/tests/TRACEABILITY.md`](prueba/tests/TRACEABILITY.md)).
-- **Parallel agents.** After the foundation was in place, one agent built the policy endpoints (R02–R06) and another the Angular app, in separate folders, both working from the written API contract. I integrated and verified them together.
-- **The questionnaire was answered without AI.** Kiro never opened `cuestionario/respuestas.md`.
+- **Specification first.** Requirements were drafted with Kiro from `prueba/ENUNCIADO.md` and reviewed by me point by point. The review log is recorded in [`prueba/especificacion/00-review-decisions.md`](prueba/especificacion/00-review-decisions.md) (seven review comments, each with my observation, check against the brief, and final decision). The specification was committed before writing implementation code.
+- **Code from the spec.** Each implementation task was generated against an explicit specification requirement ID, and every test references the acceptance criterion it verifies (see [`prueba/tests/TRACEABILITY.md`](prueba/tests/TRACEABILITY.md)).
+- **Parallel sub-agents.** Once the foundation layer was established, one sub-agent implemented the policy endpoints (R02–R06) while another built the Angular application in parallel against the written API contract. I integrated, smoke-tested, and verified both components end-to-end.
+- **Questionnaire answered without AI tools.** `cuestionario/respuestas.md` was completed manually and independently without AI assistance.
 
 ## Specification summary
 
@@ -128,13 +128,13 @@ Prerequisites: **.NET SDK 9** and **Node.js 24** (npm). No database server: SQLi
 
 **Backend tests** (xUnit; unit + API integration tests on an in-memory SQLite database with a fixed clock, 177 tests):
 
-```
+```bash
 dotnet test prueba/Northgate.Policies.sln
 ```
 
 **Frontend tests** (Vitest, 22 tests, next to the code as `*.spec.ts`):
 
-```
+```bash
 cd prueba/src/frontend
 npm install
 npm test -- --watch=false
@@ -144,22 +144,22 @@ npm test -- --watch=false
 
 **Run backend and frontend together, from a clean checkout.**
 
-1. Terminal 1, API on http://localhost:5080 (creates `policies.db` on first start):
-   ```
+1. Terminal 1, API on `http://localhost:5080` (creates `policies.db` on first start):
+   ```bash
    cd prueba/src/backend/Northgate.Policies.Api
    dotnet run
    ```
-2. Terminal 2, Angular app on http://localhost:4200 (its dev server forwards `/api` to the API):
-   ```
+2. Terminal 2, Angular app on `http://localhost:4200` (its dev server forwards `/api` to the API):
+   ```bash
    cd prueba/src/frontend
    npm install
    npm start
    ```
-3. Open http://localhost:4200. Try: new quote Workshop 1,200,000 (needs review) → Approve → Issue → endorse → cancel with a date one week ahead → search "ruiz".
+3. Open `http://localhost:4200`. Try: new quote Workshop 1,200,000 (needs review) → Approve → Issue → endorse → cancel with a date one week ahead → search "ruiz".
 
 **Integration smoke test** against the running API, directly or through the Angular proxy (Windows PowerShell):
 
-```
+```powershell
 powershell -ExecutionPolicy Bypass -File prueba/smoke-test.ps1
 powershell -ExecutionPolicy Bypass -File prueba/smoke-test.ps1 -Base http://localhost:4200/api
 ```
