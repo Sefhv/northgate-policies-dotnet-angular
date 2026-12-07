@@ -7,7 +7,7 @@
 
 | Spec | Covers | Priority | Status | Endpoints |
 |---|---|---|---|---|
-| [`sbp-00-foundation`](sbp-00-foundation/requirements.md) | Glossary, assumptions, rating, pro-rata, statuses, NFR1, NFR2, contract | P1 (first) | Specified | catalogue EP-01..10 |
+| [`sbp-00-foundation`](sbp-00-foundation/requirements.md) | Glossary, assumptions, rating, pro-rata, statuses, NFR1, NFR2, contract | P1 (first) | Designed ([design](sbp-00-foundation/design.md)) | catalogue EP-01..10 |
 | [`sbp-r01-quote`](sbp-r01-quote/requirements.md) | R01 — Quote | P1 | Specified | EP-01, EP-02, EP-09 |
 | [`sbp-r02-issue`](sbp-r02-issue/requirements.md) | R02 — Issue | P1 | Specified | EP-04 |
 | [`sbp-r03-endorsement`](sbp-r03-endorsement/requirements.md) | R03 — Endorsement | P1 | Specified | EP-05 |
@@ -16,7 +16,7 @@
 | [`sbp-r06-search`](sbp-r06-search/requirements.md) | R06 — Search | P2 | Specified | EP-08 |
 | [`sbp-r07-quote-review`](sbp-r07-quote-review/requirements.md) | R07 — Review of quotes | P2 (minimal version before the cut line) | Specified | EP-03, EP-10 |
 
-Status values: **Specified** (requirements only), **Partial** (some criteria implemented; the gaps are listed in the spec header), **Implemented** (all criteria implemented and tested). Update the header of each spec and this table as work progresses.
+Status values: **Designed** (requirements + design), **Specified** (requirements only), **Partial** (some criteria implemented; the gaps are listed in the spec header), **Implemented** (all criteria implemented and tested). Update the header of each spec and this table as work progresses.
 
 Reviewed decisions: [`00-review-decisions.md`](00-review-decisions.md).
 

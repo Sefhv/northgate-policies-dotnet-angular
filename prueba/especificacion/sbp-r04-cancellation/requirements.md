@@ -35,8 +35,8 @@ All terms are defined in the `sbp-00-foundation` Glossary.
 4. WHEN a cancellation is accepted, THE Policy_API SHALL report the Policy_Status per `STATUS-4..5`: `Cancelled` when `effectiveDate` equals today; `Active` with the "cancellation scheduled" indicator when `effectiveDate` is later than today, changing to `Cancelled` once today reaches `effectiveDate` with no further request or job.
 5. IF `effectiveDate` is missing or is not a valid `YYYY-MM-DD` date, THEN THE Policy_API SHALL reject the request with `VALIDATION_FAILED`; `reason` SHALL be validated per `NFR1-6`.
 6. THE Policy_API SHALL evaluate rejections in this order and return only the first that applies:
-   1. `POLICY_NOT_FOUND` when no Policy matches `{policyNumber}`;
-   2. `AGENT_ID_REQUIRED` per `NFR1-11`, then `VALIDATION_FAILED` per criterion 5 (multiple field failures per `NFR2-3`);
+   1. `AGENT_ID_REQUIRED` per `NFR1-11`, then `POLICY_NOT_FOUND` when no Policy matches `{policyNumber}`;
+   2. `VALIDATION_FAILED` per criterion 5 (multiple field failures per `NFR2-3`);
    3. `POLICY_NOT_ACTIVE` when the Policy_Status per `STATUS-4` is `Cancelled` or `Expired`;
    4. `CANCELLATION_SCHEDULED` per `STATUS-6`;
    5. `EFFECTIVE_DATE_IN_PAST` per `PRORATA-8`;
