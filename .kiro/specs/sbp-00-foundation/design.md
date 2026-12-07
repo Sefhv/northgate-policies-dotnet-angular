@@ -1,7 +1,7 @@
 # Design Document
 
 > Foundation (sbp-00-foundation) — technical design
-> Status: Designed
+> Status: Implemented
 > Implements: `RATE`, `PRORATA`, `STATUS`, `NFR1`, `NFR2`, `CONTRACT` of `requirements.md`, and the shared structure used by `sbp-r01` … `sbp-r07`.
 
 ## Overview
@@ -231,7 +231,7 @@ Validation order is explicit per command. Each feature service runs the ordered 
 ### Concurrency and policy numbers
 
 - **At most one policy per quote** (`R02-ISSUE-7`): unique index on `Policies.QuoteId`. The service checks `Quote.Status == Issued` first (normal path); if two requests race, the second `SaveChanges` fails with a unique-constraint `DbUpdateException` (SQLite error 19), which is translated to `QUOTE_ALREADY_ISSUED`. SQLite serialises writers, so the losing request sees the constraint, never a duplicate.
-- **Policy number** `NGC-YYYY-NNNNNN`: a `PolicyNumberCounters(Year PK, LastValue)` row is incremented in the same transaction as the policy insert (`UPDATE … SET LastValue = LastValue + 1 … RETURNING LastValue`, with an insert for a new year). Because SQLite allows one writer at a time, the read-increment-write is safe; a unique index on `Policies.PolicyNumber` is the backstop. Chosen over `MAX()+1` because it never reuses a number, even if a policy row were removed by hand. `YYYY` is the issue year in Europe/London.
+- **Policy number** `NGC-YYYY-NNNNNN`: a `PolicyNumberCounters(Year PK, LastValue)` row is read, incremented and saved in the same transaction as the policy insert (a new row for a new year). `LastValue` is a concurrency token, so if two requests read the same value the second save fails with `DbUpdateConcurrencyException` instead of reusing a number; the issue service retries once. A unique index on `Policies.PolicyNumber` is the backstop. Chosen over `MAX()+1` because it never reuses a number, even if a policy row were removed by hand. `YYYY` is the issue year in Europe/London.
 
 ## Data Models
 

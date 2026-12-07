@@ -7,7 +7,7 @@
 
 | Spec | Covers | Priority | Status | Endpoints |
 |---|---|---|---|---|
-| [`sbp-00-foundation`](sbp-00-foundation/requirements.md) | Glossary, assumptions, rating, pro-rata, statuses, NFR1, NFR2, contract | P1 (first) | Designed ([design](sbp-00-foundation/design.md)) | catalogue EP-01..10 |
+| [`sbp-00-foundation`](sbp-00-foundation/requirements.md) | Glossary, assumptions, rating, pro-rata, statuses, NFR1, NFR2, contract | P1 (first) | Implemented ([design](sbp-00-foundation/design.md), [tasks](sbp-00-foundation/tasks.md)) | catalogue EP-01..10 |
 | [`sbp-r01-quote`](sbp-r01-quote/requirements.md) | R01 — Quote | P1 | Specified | EP-01, EP-02, EP-09 |
 | [`sbp-r02-issue`](sbp-r02-issue/requirements.md) | R02 — Issue | P1 | Specified | EP-04 |
 | [`sbp-r03-endorsement`](sbp-r03-endorsement/requirements.md) | R03 — Endorsement | P1 | Specified | EP-05 |
