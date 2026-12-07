@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Northgate.Policies.Api.Domain;
+using Northgate.Policies.Api.Features.Policies;
 using Northgate.Policies.Api.Features.Quotes;
 using Northgate.Policies.Api.Http.Context;
 using Northgate.Policies.Api.Http.Errors;
@@ -33,6 +34,8 @@ builder.Services.AddSingleton<ImmutabilityInterceptor>();
 builder.Services.AddSingleton(services =>
     ReviewRuleOptions.Load(services.GetRequiredService<IConfiguration>(), BusinessTypeSeed.Codes));
 builder.Services.AddScoped<QuoteService>();
+builder.Services.AddScoped<PolicyService>();
+builder.Services.AddScoped<PolicySearch>();
 builder.Services.AddDbContext<AppDbContext>((services, options) => options
     .UseSqlite(services.GetRequiredService<IConfiguration>().GetConnectionString("Default"))
     .AddInterceptors(services.GetRequiredService<ImmutabilityInterceptor>()));
