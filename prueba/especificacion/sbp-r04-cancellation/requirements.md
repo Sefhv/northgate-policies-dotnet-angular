@@ -1,7 +1,7 @@
 # Requirements Document
 
 > User story spec (sbp-r04-cancellation)
-> Status: Specified — Priority 1
+> Status: Implemented — Priority 1
 > Depends on: sbp-00-foundation, sbp-r02-issue
 
 ## Introduction

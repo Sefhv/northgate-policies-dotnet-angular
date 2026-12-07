@@ -1,7 +1,7 @@
 # Requirements Document
 
 > User story spec (sbp-r05-history)
-> Status: Specified — Priority 1
+> Status: Implemented — Priority 1
 > Depends on: sbp-00-foundation, sbp-r02-issue, sbp-r03-endorsement, sbp-r04-cancellation
 
 ## Introduction

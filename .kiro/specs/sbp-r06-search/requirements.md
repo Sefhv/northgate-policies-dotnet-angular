@@ -1,7 +1,7 @@
 # Requirements Document
 
 > User story spec (sbp-r06-search)
-> Status: Specified — Priority 2
+> Status: Implemented — Priority 2
 > Depends on: sbp-00-foundation, sbp-r02-issue, sbp-r04-cancellation, sbp-r05-history
 
 ## Introduction

@@ -416,3 +416,5 @@ Commands: `dotnet test prueba/Northgate.Policies.sln` and, in `prueba/src/fronte
 - **Money scale:** two decimals on the wire depend on every amount passing through `Money.Round` or `Money.FromCents`. An API test asserts the raw JSON text (`"annualPremium":2244.00`) to catch regressions.
 - **SQLite writer lock:** concurrent writes wait (default busy timeout 30 s, Microsoft.Data.Sqlite retries). Fine for one agent team; a server database would be the production choice.
 - **Single agent role:** `X-Agent-Id` is trusted, not authenticated (Assumptions). Documented in the README.
+- **Concurrent changes to one policy:** two endorsements or cancellations of the same policy at the same instant can both pass the checks; the second then hits the unique (PolicyId, VersionNumber) index or records a second movement. Not required by any spec. Production fix: an optimistic concurrency token on `Policy`, mapped to a 409.
+- **Search case folding:** SQLite `lower()` only folds ASCII, so `CAFÉ` does not match `Café`. A server database with a case-insensitive collation removes this.
