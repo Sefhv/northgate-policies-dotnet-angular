@@ -1,7 +1,7 @@
 # Requirements Document
 
 > User story spec (sbp-r07-quote-review)
-> Status: Specified — Priority 2 (minimal version scheduled before the cut line)
+> Status: Implemented — Priority 2
 > Depends on: sbp-00-foundation, sbp-r01-quote; affects sbp-r02-issue
 
 ## Introduction
@@ -31,7 +31,7 @@ If `HighRiskBusinessTypes` is empty, only the general condition is evaluated.
 }
 ```
 
-Or override with environment variables: `ReviewRule__GeneralThreshold`, `ReviewRule__HighRiskThreshold`, `ReviewRule__HighRiskBusinessTypes__0`, `ReviewRule__HighRiskBusinessTypes__1`, … (one variable per array index; an index override replaces only that entry). To empty the high-risk set, set `"HighRiskBusinessTypes": []` in `appsettings.json`. A restart of the Policy_API is required. No code change is needed. Invalid values stop the Policy_API at startup (R07-RULE-6).
+Or override with environment variables: `ReviewRule__GeneralThreshold`, `ReviewRule__HighRiskThreshold`, `ReviewRule__HighRiskBusinessTypes__0`, `ReviewRule__HighRiskBusinessTypes__1`, … (one variable per array index; an index override replaces only that entry). To empty the high-risk set, set `"HighRiskBusinessTypes": []` in `appsettings.json`, or override the key `ReviewRule:HighRiskBusinessTypes` with an empty string. A restart of the Policy_API is required. No code change is needed. Invalid values stop the Policy_API at startup (R07-RULE-6).
 
 **Decisions.**
 - **Snapshot at creation:** the rule is evaluated once, when the Quote is created; the values used are stored on the Quote, so later configuration changes do not affect existing Quotes.

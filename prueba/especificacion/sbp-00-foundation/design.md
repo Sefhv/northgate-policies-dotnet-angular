@@ -183,7 +183,7 @@ public sealed class BusinessCalendar(TimeProvider time) : IBusinessCalendar
 }
 ```
 
-`TimeProvider.System` is registered in production; tests replace it with `FakeTimeProvider` (`Microsoft.Extensions.TimeProvider.Testing`). No code calls `DateTime.Now`, `DateTime.UtcNow` or `DateOnly.FromDateTime(DateTime.Today)` directly; this is checked in review.
+`TimeProvider.System` is registered in production; tests replace it with a small settable `TimeProvider` (`SettableClock`), because `FakeTimeProvider` refuses to move back in time and the tests of one class share an API host. No code calls `DateTime.Now`, `DateTime.UtcNow` or `DateOnly.FromDateTime(DateTime.Today)` directly; this is checked in review.
 
 ### Errors (NFR2)
 

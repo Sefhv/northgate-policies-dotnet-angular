@@ -7,6 +7,20 @@ public sealed class BusinessType
     public decimal RatePerThousand { get; init; }
 }
 
+/// <summary>Seeded reference data (RATE-5). Code is the wire value of businessType.</summary>
+public static class BusinessTypeSeed
+{
+    public static readonly BusinessType[] All =
+    [
+        new() { Code = "Office", Name = "Office", RatePerThousand = 1.20m },
+        new() { Code = "Retail shop", Name = "Retail shop", RatePerThousand = 2.10m },
+        new() { Code = "Restaurant", Name = "Restaurant", RatePerThousand = 3.40m },
+        new() { Code = "Workshop", Name = "Workshop", RatePerThousand = 4.50m },
+    ];
+
+    public static IReadOnlyCollection<string> Codes { get; } = All.Select(b => b.Code).ToArray();
+}
+
 /// <summary>One entry of a quote's review outcome (owned by sbp-r07-quote-review).</summary>
 public sealed class ReviewReason
 {

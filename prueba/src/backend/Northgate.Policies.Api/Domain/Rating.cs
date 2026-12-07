@@ -1,3 +1,4 @@
+using System.Globalization;
 using Northgate.Policies.Api.Http.Errors;
 
 namespace Northgate.Policies.Api.Domain;
@@ -21,8 +22,8 @@ public static class Rating
         if (!Money.HasAtMostTwoDecimals(value))
             return new FieldError(field, ErrorCode.VALIDATION_FAILED, "The insured value can have at most 2 decimals.");
         if (value < MinInsuredValue || value > MaxInsuredValue)
-            return new FieldError(field, ErrorCode.INSURED_VALUE_OUT_OF_RANGE,
-                $"The insured value must be between {MinInsuredValue:N2} and {MaxInsuredValue:N2}.");
+            return new FieldError(field, ErrorCode.INSURED_VALUE_OUT_OF_RANGE, string.Create(CultureInfo.InvariantCulture,
+                $"The insured value must be between {MinInsuredValue:N2} and {MaxInsuredValue:N2}."));
         return null;
     }
 

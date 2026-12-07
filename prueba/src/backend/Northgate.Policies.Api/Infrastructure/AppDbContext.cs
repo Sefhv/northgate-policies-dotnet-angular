@@ -32,11 +32,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         model.Entity<BusinessType>(e =>
         {
             e.HasKey(b => b.Code);
-            e.HasData(
-                new BusinessType { Code = "Office", Name = "Office", RatePerThousand = 1.20m },
-                new BusinessType { Code = "Retail shop", Name = "Retail shop", RatePerThousand = 2.10m },
-                new BusinessType { Code = "Restaurant", Name = "Restaurant", RatePerThousand = 3.40m },
-                new BusinessType { Code = "Workshop", Name = "Workshop", RatePerThousand = 4.50m });
+            e.HasData(BusinessTypeSeed.All);
         });
 
         model.Entity<Quote>(e =>

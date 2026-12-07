@@ -43,9 +43,20 @@ public class RatingTests
     [InlineData(2_000_000.01)]
     public void RATE_6_out_of_range_is_rejected(decimal insuredValue)
     {
-        var error = Rating.ValidateInsuredValue(insuredValue);
-        Assert.Equal(ErrorCode.INSURED_VALUE_OUT_OF_RANGE, error?.Code);
-        Assert.Equal("insuredValue", error?.Field);
+        var previous = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("es-ES");
+        try
+        {
+            var error = Rating.ValidateInsuredValue(insuredValue);
+            Assert.Equal(ErrorCode.INSURED_VALUE_OUT_OF_RANGE, error?.Code);
+            Assert.Equal("insuredValue", error?.Field);
+            // The message must not depend on the server's culture.
+            Assert.Equal("The insured value must be between 10,000.00 and 2,000,000.00.", error?.Message);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = previous;
+        }
     }
 
     [Theory]

@@ -1,7 +1,7 @@
 # Requirements Document
 
 > User story spec (sbp-r01-quote)
-> Status: Specified — Priority 1
+> Status: Implemented — Priority 1
 > Depends on: sbp-00-foundation; sbp-r07-quote-review (initial status)
 
 ## Introduction
